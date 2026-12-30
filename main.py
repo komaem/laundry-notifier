@@ -1,4 +1,4 @@
-# 洗濯終了ノーティファイア v2.33（ディープスリープ版）
+# 洗濯終了ノーティファイア 1.00（ディープスリープ版）
 # 対象: LCD破損した Waveshare ESP32-S3-Touch-LCD-2（ヘッドレス）
 #
 # 普段はディープスリープし、タイマー起床で内蔵 QMI8658 の振動だけを見る。
@@ -21,7 +21,7 @@
 #   投稿）を待ち、確認がなければ取り出しリマインドを送る
 # 状態は RTC メモリに保持し、ディープスリープをまたいで継続する。
 #
-# 設定と学習（v2.33）:
+# 設定と学習（1.00）:
 #   電源投入直後の SETUP_S 秒だけ設定ページを開く。Wi-Fi 未設定なら
 #   基板自身がアクセスポイント（laundry-setup）になる。設定ページで
 #   Wi-Fi と ntfy トピックを設定し、「計測を開始」を押すと、その
@@ -67,7 +67,7 @@ SAMPLE_MS = 50
 LOG_FILE = "laundry_log.txt"
 LOG_MAX = 32768  # ログファイルの上限（超えたら作り直す）
 
-# v2.33 の判定値（config_laundry.py に同名があればそちらを優先）
+# 1.00 の判定値（config_laundry.py に同名があればそちらを優先）
 STANDBY_S = getattr(cfg, "STANDBY_S", 120)      # 待機の起床間隔（秒）。
 # config の旧 STANDBY_SLEEP_S（600）は使わない。10分間隔では
 # 最終脱水の後半に初めて当たって確定できない場合があるため
@@ -951,7 +951,7 @@ def run_once(rtc, setup_boot=False):
 
 def main():
     lights_out()
-    log("laundry v2.33 start: STAY_AWAKE=%s cause=%s"
+    log("laundry 1.00 start: STAY_AWAKE=%s cause=%s"
         % (cfg.STAY_AWAKE, machine.reset_cause()))
     rtc = machine.RTC()
     # 設定ページは電源投入（PWRON）の初回だけ開く。
